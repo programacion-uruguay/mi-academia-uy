@@ -1,37 +1,51 @@
 import Link from 'next/link';
-import { BookOpen, UserCheck, Shield } from 'lucide-react';
+import { BookOpen, Building2, UserCheck, Shield } from 'lucide-react';
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-40 bg-white border-b-2 border-slate-200 shadow-sm">
+    <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E6E1D8]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 text-slate-900 font-bold text-xl sm:text-2xl">
-          <span className="bg-blue-700 text-white p-2.5 rounded-xl">
+        <Link href="/" className="flex items-center gap-3 text-[#182230] group">
+          <span className="bg-[#1B3B6F] text-white p-2.5 rounded-xl shadow-sm group-hover:bg-[#142D57] transition">
             <BookOpen className="w-6 h-6" />
           </span>
-          <span>Academia +40 UY</span>
+          <div className="leading-tight">
+            <span className="font-editorial font-bold text-xl sm:text-2xl block tracking-tight">
+              Academia +40
+            </span>
+            <span className="text-xs sm:text-sm text-[#475569] font-medium block">
+              Escuela Práctica de IA · Uruguay
+            </span>
+          </div>
         </Link>
 
-        <nav className="flex items-center gap-2 sm:gap-4">
+        <nav className="flex items-center gap-1 sm:gap-3" aria-label="Navegación principal">
           <Link
             href="/"
-            className="px-4 py-3 rounded-xl text-base sm:text-lg font-semibold text-slate-800 hover:bg-slate-100 transition"
+            className="px-3.5 py-2.5 rounded-xl text-base font-semibold text-[#182230] hover:bg-[#F2EFE9] transition"
           >
             Cursos
           </Link>
           <Link
-            href="/admin"
-            className="hidden sm:flex items-center gap-2 px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100 transition"
+            href="/empresas"
+            className="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-semibold text-[#182230] hover:bg-[#F2EFE9] transition"
           >
-            <Shield className="w-5 h-5" />
-            Profesor
+            <Building2 className="w-4 h-4 text-[#1E6B52]" />
+            Empresas
+          </Link>
+          <Link
+            href="/admin"
+            className="hidden md:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-semibold text-[#475569] hover:bg-[#F2EFE9] transition"
+          >
+            <Shield className="w-4 h-4" />
+            Docente
           </Link>
           <Link
             href="/entrar"
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base sm:text-lg font-semibold transition shadow-sm"
+            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1B3B6F] hover:bg-[#142D57] text-white text-base font-semibold transition shadow-sm"
           >
             <UserCheck className="w-5 h-5" />
-            <span>Entrar</span>
+            <span>Mi Aula</span>
           </Link>
         </nav>
       </div>

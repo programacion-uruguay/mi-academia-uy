@@ -2,10 +2,12 @@
 
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { Mail } from 'lucide-react';
+import { Mail, Building2, CheckCircle2 } from 'lucide-react';
 
 export default function LoginPage() {
+  const [mode, setMode] = useState<'individual' | 'company'>('individual');
   const [email, setEmail] = useState('');
+  const [companyCode, setCompanyCode] = useState('');
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -25,43 +27,105 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-14">
-      <div className="bg-white border-2 border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
-        <h1 className="text-3xl font-extrabold text-slate-900 mb-3">
-          Entrá a tus cursos sin contraseñas
-        </h1>
-        <p className="text-lg text-slate-700 mb-6">
-          Escribí tu correo electrónico y te enviamos un botón directo para ingresar. Así no tenés que recordar claves difíciles.
-        </p>
+    <div className="max-w-xl mx-auto px-4 py-12 sm:py-16">
+      <div className="bg-white border border-[#E6E1D8] rounded-3xl p-7 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <h1 className="font-editorial text-3xl font-bold text-[#182230] mb-2">
+            Ingresá a tu Aula Virtual
+          </h1>
+          <p className="text-lg text-[#475569]">
+            Sin contraseñas difíciles: te enviamos un enlace directo a tu correo.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 p-1.5 bg-[#F2EFE9] rounded-xl">
+          <button
+            type="button"
+            onClick={() => {
+              setMode('individual');
+              setSent(false);
+            }}
+            className={`py-2.5 px-3 rounded-lg font-semibold text-base transition cursor-pointer ${
+              mode === 'individual'
+                ? 'bg-white text-[#182230] shadow-sm'
+                : 'text-[#475569]'
+            }`}
+          >
+            Alumno Individual
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMode('company');
+              setSent(false);
+            }}
+            className={`py-2.5 px-3 rounded-lg font-semibold text-base transition cursor-pointer ${
+              mode === 'company'
+                ? 'bg-white text-[#182230] shadow-sm'
+                : 'text-[#475569]'
+            }`}
+          >
+            Acceso Empresa
+          </button>
+        </div>
 
         {sent ? (
-          <div className="bg-emerald-50 border-2 border-emerald-300 text-emerald-900 rounded-2xl p-6 text-lg">
-            <strong>¡Listo!</strong> Revisá tu correo <strong>{email}</strong> y hacé clic en el enlace que te enviamos.
+          <div className="bg-[#E6F4EF] border border-[#1E6B52]/30 text-[#182230] rounded-2xl p-6 space-y-2">
+            <CheckCircle2 className="w-7 h-7 text-[#1E6B52]" />
+            <p className="text-lg">
+              <strong>¡Listo!</strong> Revisá tu correo <strong>{email}</strong> y hacé clic en el botón de ingreso que te enviamos.
+            </p>
           </div>
         ) : (
           <form onSubmit={handleMagicLink} className="space-y-5">
+            {mode === 'company' && (
+              <div>
+                <label
+                  htmlFor="company-code"
+                  className="block font-semibold text-base text-[#182230] mb-1.5"
+                >
+                  Código de tu empresa (provisto por RRHH)
+                </label>
+                <div className="relative">
+                  <Building2 className="w-5 h-5 text-[#475569] absolute left-4 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="company-code"
+                    type="text"
+                    required
+                    placeholder="Ej: SUR-IA-2026"
+                    value={companyCode}
+                    onChange={(e) => setCompanyCode(e.target.value)}
+                    className="w-full pl-12 pr-4 py-3.5 text-lg border border-[#E6E1D8] rounded-xl focus:border-[#1B3B6F] focus:outline-none"
+                  />
+                </div>
+              </div>
+            )}
+
             <div>
-              <label htmlFor="email" className="block font-bold text-lg text-slate-900 mb-2">
-                Tu correo electrónico
+              <label
+                htmlFor="email"
+                className="block font-semibold text-base text-[#182230] mb-1.5"
+              >
+                {mode === 'company' ? 'Tu correo laboral' : 'Tu correo electrónico'}
               </label>
               <input
                 id="email"
                 type="email"
                 required
-                placeholder="ejemplo@gmail.com"
+                placeholder="nombre@correo.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-4 text-lg border-2 border-slate-300 rounded-xl focus:border-blue-600 focus:outline-none"
+                className="w-full px-4 py-3.5 text-lg border border-[#E6E1D8] rounded-xl focus:border-[#1B3B6F] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-lg transition cursor-pointer disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-[#1B3B6F] hover:bg-[#142D57] text-white font-semibold text-lg transition cursor-pointer disabled:opacity-60"
             >
               <Mail className="w-5 h-5" />
-              {loading ? 'Enviando enlace...' : 'Enviarme enlace de acceso'}
+              <span>{loading ? 'Enviando enlace...' : 'Enviarme enlace de acceso'}</span>
             </button>
           </form>
         )}
