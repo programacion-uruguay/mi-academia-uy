@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, Building2, UserCheck, Shield } from 'lucide-react';
+import { BookOpen, Building2, UserCheck, Shield, GraduationCap } from 'lucide-react';
 
 export default function Navbar() {
   return (
@@ -19,33 +19,40 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-3" aria-label="Navegación principal">
+        <nav className="flex items-center gap-1 sm:gap-2" aria-label="Navegación principal">
           <Link
             href="/"
-            className="px-3.5 py-2.5 rounded-xl text-base font-semibold text-[#182230] hover:bg-[#F2EFE9] transition"
+            className="px-3 py-2.5 rounded-xl text-base font-semibold text-[#182230] hover:bg-[#F2EFE9] transition"
           >
             Cursos
           </Link>
           <Link
+            href="/alumno"
+            className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-base font-semibold text-[#1B3B6F] hover:bg-[#EDF2F9] transition"
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>Panel Alumno</span>
+          </Link>
+          <Link
             href="/empresas"
-            className="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-semibold text-[#182230] hover:bg-[#F2EFE9] transition"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-base font-semibold text-[#182230] hover:bg-[#F2EFE9] transition"
           >
             <Building2 className="w-4 h-4 text-[#1E6B52]" />
-            Empresas
+            <span>Empresas</span>
           </Link>
           <Link
             href="/admin"
-            className="hidden md:flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-semibold text-[#475569] hover:bg-[#F2EFE9] transition"
+            className="hidden md:flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-base font-semibold text-[#475569] hover:bg-[#F2EFE9] transition"
           >
             <Shield className="w-4 h-4" />
-            Docente
+            <span>Docente</span>
           </Link>
           <Link
             href="/entrar"
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1B3B6F] hover:bg-[#142D57] text-white text-base font-semibold transition shadow-sm"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1B3B6F] hover:bg-[#142D57] text-white text-base font-semibold transition shadow-sm"
           >
-            <UserCheck className="w-5 h-5" />
-            <span>Mi Aula</span>
+            <UserCheck className="w-4 h-4" />
+            <span className="hidden sm:inline">Entrar</span>
           </Link>
         </nav>
       </div>

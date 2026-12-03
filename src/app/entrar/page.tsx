@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
-import { Mail, Building2, CheckCircle2 } from 'lucide-react';
+import { Mail, Building2, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export default function LoginPage() {
   const [mode, setMode] = useState<'individual' | 'company'>('individual');
@@ -20,14 +21,14 @@ export default function LoginPage() {
     });
     setLoading(false);
     if (error) {
-      alert('Configurá tus claves de Supabase en .env.local para enviar correos reales.');
+      alert('Modo demostración activo: aún no configuraste Supabase. Usá el botón verde de abajo para entrar directo al Panel del Alumno.');
     } else {
       setSent(true);
     }
   };
 
   return (
-    <div className="max-w-xl mx-auto px-4 py-12 sm:py-16">
+    <div className="max-w-xl mx-auto px-4 py-12 sm:py-16 space-y-6">
       <div className="bg-white border border-[#E6E1D8] rounded-3xl p-7 sm:p-10 shadow-sm space-y-6">
         <div>
           <h1 className="font-editorial text-3xl font-bold text-[#182230] mb-2">
@@ -129,6 +130,19 @@ export default function LoginPage() {
             </button>
           </form>
         )}
+
+        <div className="pt-5 border-t border-[#E6E1D8] space-y-3">
+          <p className="text-sm text-[#475569] text-center">
+            ¿Querés probar cómo se ve el Panel del Alumno ahora mismo sin configurar correo?
+          </p>
+          <Link
+            href="/alumno"
+            className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#1E6B52] hover:bg-[#16523E] text-white font-semibold text-base transition"
+          >
+            <span>Entrar en modo demo al Panel del Alumno</span>
+            <ArrowRight className="w-5 h-5" />
+          </Link>
+        </div>
       </div>
     </div>
   );
